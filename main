@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign Up - TaskFlow AI</title>
+
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1>Create Your Free Account 🚀</h1>
+
+<form id="signupForm">
+  <input type="text" id="name" placeholder="Full Name" required>
+  <input type="email" id="email" placeholder="Email Address" required>
+  <input type="password" id="password" placeholder="Password" required>
+
+  <button type="submit">Start Free Trial</button>
+</form>
+
+<script src="js/signup.js"></script>
+
+</body>
+</html>
+
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  // GA4 event: sign up
+  gtag('event', 'sign_up', {
+    method: 'website',
+    user_name: name
+  });
+
+  // GA4 event: lead generated
+  gtag('event', 'generate_lead', {
+    form: 'signup_form'
+  });
+
+  // simulate delay (realistic UX)
+  setTimeout(() => {
+    window.location.href = "thankyou.html";
+  }, 800);
+});
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome - TaskFlow AI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="center-box">
+  <h1>🎉 You're In!</h1>
+  <p>Your TaskFlow AI account has been created.</p>
+
+  <a href="dashboard.html" class="btn">Go to Dashboard</a>
+  <a href="pricing.html" class="btn secondary">Upgrade Plan</a>
+</div>
+
+<script>
+  // track conversion
+  gtag('event', 'conversion', {
+    type: 'signup_complete'
+  });
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>Welcome Back 👋</h1>
+
+<div class="grid">
+
+  <div class="card">
+    <h3>Projects</h3>
+    <p>12 Active</p>
+  </div>
+
+  <div class="card">
+    <h3>Tasks Completed</h3>
+    <p>87</p>
+  </div>
+
+  <div class="card">
+    <h3>AI Suggestions</h3>
+    <p>24 today</p>
+  </div>
+
+</div>
+
+<h2>Productivity Overview</h2>
+
+<canvas id="chart"></canvas>
+
+<script>
+const ctx = document.getElementById('chart');
+
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    datasets: [{
+      label: 'Tasks Completed',
+      data: [5, 9, 7, 12, 15, 10, 18],
+      borderColor: '#8b5cf6',
+      backgroundColor: 'rgba(139,92,246,0.2)'
+    }]
+  }
+});
+
+// track dashboard view
+gtag('event', 'dashboard_view');
+</script>
+
+</body>
+</html>
+
+<h1>Choose Your Plan</h1>
+
+<div class="grid">
+
+  <div class="card">
+    <h2>Free</h2>
+    <button onclick="selectPlan('free')">Start Free</button>
+  </div>
+
+  <div class="card">
+    <h2>Pro</h2>
+    <button onclick="selectPlan('pro')">Buy Pro</button>
+  </div>
+
+  <div class="card">
+    <h2>Business</h2>
+    <button onclick="selectPlan('business')">Buy Business</button>
+  </div>
+
+</div>
+
+<script>
+function selectPlan(plan) {
+  gtag('event', 'select_plan', {
+    plan: plan
+  });
+
+  window.location.href = "signup.html";
+}
+</script>
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg, #1e293b, #111827);
+  padding: 20px;
+  border-radius: 16px;
+  width: 220px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+button, .btn {
+  background: #8b5cf6;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover, .btn:hover {
+  background: #7c3aed;
+}
+
+.center-box {
+  text-align: center;
+  margin-top: 100px;
+}
